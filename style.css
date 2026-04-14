@@ -1,0 +1,109 @@
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --bg: #f8fafc;
+    --text: #1e293b;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Navegação */
+.nav-menu {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+}
+
+.nav-btn {
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: none;
+    background: var(--white);
+    cursor: pointer;
+    font-weight: 500;
+    white-space: nowrap;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.nav-btn.active {
+    background: #000;
+    color: #fff;
+}
+
+/* Telas */
+.screen { display: none; }
+.screen.active { display: block; animation: fadeIn 0.3s ease; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Home Banner */
+.hero-banner {
+    background: var(--primary);
+    color: #fff;
+    padding: 40px;
+    border-radius: 24px;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.btn-primary {
+    background: #fff;
+    color: var(--primary);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: bold;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+/* Cards */
+.grid-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.card { background: #fff; padding: 20px; border-radius: 20px; border: 1px solid #e2e8f0; cursor: pointer; }
+
+/* Layout Cliente */
+.flex-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 768px) { .flex-layout { grid-template-columns: 1fr; } }
+
+.form-card { background: #fff; padding: 25px; border-radius: 24px; border: 1px solid #e2e8f0; }
+.input-field { width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 12px; border: 1px solid #ddd; box-sizing: border-box; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.payment-options { display: flex; gap: 10px; margin: 15px 0; }
+.pay-btn { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #ddd; background: #f1f5f9; cursor: pointer; font-weight: bold; }
+.pay-btn.active { background: #000; color: #fff; }
+
+.btn-confirm { width: 100%; padding: 18px; border-radius: 15px; border: none; background: var(--primary); color: #fff; font-size: 1.1rem; font-weight: bold; cursor: pointer; }
+.btn-confirm:disabled { background: #cbd5e1; }
+
+/* Resumo Preço */
+.summary-card { background: #eff6ff; border: 1px solid #dbeafe; padding: 25px; border-radius: 24px; }
+.price-val { font-size: 2.5rem; font-weight: 900; color: #1e3a8a; display: block; }
+.details-text { color: #3b82f6; font-weight: 500; }
+
+.driver-card { margin-top: 15px; background: #fff; padding: 15px; border-radius: 20px; border: 2px solid #22c55e; display: flex; align-items: center; gap: 15px; }
+.hidden { display: none; }
+
+/* Admin */
+.admin-card { background: #fff; padding: 30px; border-radius: 24px; }
+.grid-admin { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.input-group label { display: block; font-size: 0.8rem; font-weight: bold; margin-bottom: 5px; margin-top: 10px; }
+.input-group input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ddd; }
+
+/* Historico */
+.history-item { background: #fff; padding: 15px; border-radius: 15px; margin-bottom: 10px; display: flex; justify-content: space-between; border: 1px solid #e2e8f0; }
+.icon-yellow { color: #f59e0b; } .icon-blue { color: #3b82f6; } .icon-green { color: #22c55e; }

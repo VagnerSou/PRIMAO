@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MobiAgenda - Agendamento de Viagens</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <div class="container">
+        <nav class="nav-menu">
+            <button onclick="switchScreen('home')" class="nav-btn active" id="btn-home">Home</button>
+            <button onclick="switchScreen('cliente')" class="nav-btn" id="btn-cliente">Cliente</button>
+            <button onclick="switchScreen('admin')" class="nav-btn" id="btn-admin">Admin</button>
+            <button onclick="switchScreen('historico')" class="nav-btn" id="btn-historico">Histórico</button>
+        </nav>
+
+        <main id="app-content">
+            <section id="screen-home" class="screen active">
+                <header class="hero-banner">
+                    <h1><i data-lucide="car"></i> MobiAgenda</h1>
+                    <p>Agende suas viagens com precisão e transparência.</p>
+                    <button onclick="switchScreen('cliente')" class="btn-primary">Solicitar Agora</button>
+                </header>
+                <div class="grid-cards">
+                    <div class="card">
+                        <i data-lucide="star" class="icon-yellow"></i>
+                        <h3>Favoritos</h3>
+                        <p>Seus destinos frequentes</p>
+                    </div>
+                    <div class="card" onclick="switchScreen('historico')">
+                        <i data-lucide="history" class="icon-blue"></i>
+                        <h3>Histórico</h3>
+                        <p>Últimas viagens</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="screen-cliente" class="screen">
+                <div class="flex-layout">
+                    <div class="form-card">
+                        <h2>Para onde vamos?</h2>
+                        <input type="text" id="cust-name" placeholder="Seu Nome" class="input-field">
+                        <div class="row">
+                            <input type="date" id="ride-date" class="input-field">
+                            <input type="time" id="ride-time" class="input-field">
+                        </div>
+                        <input type="text" id="origin" value="Santa Lúcia, SP" class="input-field">
+                        <input type="text" id="destination" value="Araraquara, SP" class="input-field">
+
+                        <div class="payment-options">
+                            <button onclick="setPayment('PIX')" id="pay-pix" class="pay-btn active">PIX</button>
+                            <button onclick="setPayment('Cartão')" id="pay-card" class="pay-btn">Cartão</button>
+                        </div>
+
+                        <button onclick="confirmRide()" id="btn-confirm" class="btn-confirm">Confirmar Viagem</button>
+                    </div>
+
+                    <div class="summary-side">
+                        <div class="summary-card">
+                            <p class="summary-label">Resumo Estimado</p>
+                            <div class="summary-price-box">
+                                <div>
+                                    <span id="display-price" class="price-val">R$ 0,00</span>
+                                    <p id="display-details" class="details-text">0.0 km • 0 min</p>
+                                </div>
+                                <i data-lucide="badge-dollar-sign" class="icon-light"></i>
+                            </div>
+                        </div>
+
+                        <div id="driver-status" class="driver-card hidden">
+                            <div class="avatar">👤</div>
+                            <div class="driver-info">
+                                <p class="status-msg">Motorista a caminho</p>
+                                <p class="driver-name">Fabiedri • ABC-1234</p>
+                            </div>
+                            <i data-lucide="shield-check" class="icon-green"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="screen-admin" class="screen">
+                <div class="admin-card">
+                    <h2><i data-lucide="bar-chart-3"></i> Configuração de Tarifas</h2>
+                    <div class="grid-admin">
+                        <div class="input-group">
+                            <label>Tarifa Base (R$)</label>
+                            <input type="number" id="baseFare" value="8.00" oninput="updatePrices()">
+                            <label>Preço por KM (R$)</label>
+                            <input type="number" id="pricePerKm" value="2.80" oninput="updatePrices()">
+                        </div>
+                        <div class="input-group">
+                            <div class="toggle-row">
+                                <span>Preço Dinâmico</span>
+                                <input type="checkbox" id="surgeEnabled" onchange="updatePrices()">
+                            </div>
+                            <label>Multiplicador</label>
+                            <input type="number" id="surgeMultiplier" value="1.3" step="0.1" oninput="updatePrices()">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="screen-historico" class="screen">
+                <h2>Suas Viagens</h2>
+                <div id="history-list" class="history-container">
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
